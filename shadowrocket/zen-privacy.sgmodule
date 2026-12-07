@@ -1,0 +1,7 @@
+#!name=Zen Privacy
+#!desc=iOS rule-set compiled from irbis-sh/zen-desktop (156 whitelist, 64824 block rules; no MITM).
+#!system=ios
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/nguyencongbaongoc/zen-desktop/master/shadowrocket/zen-whitelist.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/nguyencongbaongoc/zen-desktop/master/shadowrocket/zen-block.list,REJECT

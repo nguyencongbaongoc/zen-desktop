@@ -1,0 +1,796 @@
+{
+  "metadata": {
+    "source_repo": "irbis-sh/zen-desktop",
+    "extracted_from": [
+      "internal/config/default-config.json",
+      "internal/sysproxy/exclusions/common.txt",
+      "internal/sysproxy/exclusions/darwin.txt"
+    ],
+    "notes": "Extracted directly from zen-desktop repository. internal/sysproxy/exclusions/windows.txt is excluded because the compilation target is Shadowrocket on iOS."
+  },
+  "filter_lists": [
+    {
+      "name": "Zen - Ads",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/ads/ads.txt",
+      "type": "ads",
+      "enabled": true,
+      "trusted": false,
+      "priority": 1
+    },
+    {
+      "name": "Zen - Privacy",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/privacy/privacy.txt",
+      "type": "privacy",
+      "enabled": true,
+      "trusted": false,
+      "priority": 1
+    },
+    {
+      "name": "AdGuard Base filter",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/windows/filters/2.txt",
+      "type": "ads",
+      "enabled": true,
+      "trusted": true,
+      "priority": 2
+    },
+    {
+      "name": "AdGuard Spyware filter",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/windows/filters/3.txt",
+      "type": "privacy",
+      "enabled": true,
+      "trusted": true,
+      "priority": 2
+    },
+    {
+      "name": "EasyList",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "type": "ads",
+      "enabled": true,
+      "trusted": false,
+      "priority": 2
+    },
+    {
+      "name": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "type": "privacy",
+      "enabled": true,
+      "trusted": false,
+      "priority": 2
+    },
+    {
+      "name": "DandelionSprout's URL Shortener",
+      "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt",
+      "type": "privacy",
+      "enabled": true,
+      "trusted": false,
+      "priority": 3
+    },
+    {
+      "name": "Online Malicious URL Blocklist",
+      "url": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-online.txt",
+      "type": "malware",
+      "enabled": true,
+      "trusted": false,
+      "priority": 4
+    },
+    {
+      "name": "Phishing URL Blocklist",
+      "url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-hosts.txt",
+      "type": "malware",
+      "enabled": true,
+      "trusted": false,
+      "priority": 4
+    },
+    {
+      "name": "Dan Pollock's hosts file",
+      "url": "https://someonewhocares.org/hosts/zero/hosts",
+      "type": "general",
+      "enabled": true,
+      "trusted": false,
+      "priority": 5
+    }
+  ],
+  "optional_filter_lists": [
+    {
+      "name": "Peter Lowe's Ad and tracking server list",
+      "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext",
+      "type": "general",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - All",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - YouTube",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/youtube/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - YouTube Shorts",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/youtube/shorts-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - TikTok",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/tiktok/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - Instagram",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/instagram/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - X",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/x/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - Reddit",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/reddit/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - Bluesky",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/bluesky/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - LinkedIn",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/linkedin/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "no-doomscroll - Twitch",
+      "url": "https://cdn.jsdelivr.net/gh/irbis-sh/filter-lists@master/no-doomscroll/twitch/main-zen.txt",
+      "type": "digitalWellbeing",
+      "enabled": false,
+      "trusted": false
+    },
+    {
+      "name": "🇦🇱AL 🇽🇰XK Adblock List for Albania and Kosovo",
+      "url": "https://raw.githubusercontent.com/AnXh3L0/blocklist/master/albanian-easylist-addition/Albania.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "sq"
+      ]
+    },
+    {
+      "name": "🇪🇬EG 🇸🇦SA 🇲🇦MA 🇩🇿DZ: Liste AR",
+      "url": "https://easylist-downloads.adblockplus.org/Liste_AR.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "ar"
+      ]
+    },
+    {
+      "name": "🇧🇬BG: Bulgarian Adblock List",
+      "url": "https://stanev.org/abp/adblock_bg.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "bg"
+      ]
+    },
+    {
+      "name": "🇨🇳CN 🇹🇼TW: AdGuard Chinese Filter (中文)",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/224.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "zh"
+      ]
+    },
+    {
+      "name": "🇨🇿CZ 🇸🇰SK: Easylist Czech and Slovak Filter List",
+      "url": "https://raw.githubusercontent.com/tomasko126/easylistczechandslovak/master/filters.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "cs",
+        "sk"
+      ]
+    },
+    {
+      "name": "🇩🇪DE 🇨🇭CH 🇦🇹AT: EasyList Germany",
+      "url": "https://easylist.to/easylistgermany/easylistgermany.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "de"
+      ]
+    },
+    {
+      "name": "🇪🇪EE: Eesti saitidele kohandatud filter",
+      "url": "https://adblock.ee/list.php",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "et"
+      ]
+    },
+    {
+      "name": "🇫🇮FI: Adblock List for Finland",
+      "url": "https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/gh-pages/Finland_adb.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "fi"
+      ]
+    },
+    {
+      "name": "🇫🇷FR 🇨🇦CA: AdGuard French filter",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/16.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "fr"
+      ]
+    },
+    {
+      "name": "🇬🇷GR 🇨🇾CY: Greek AdBlock Filter",
+      "url": "https://www.void.gr/kargig/void-gr-filters.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "el"
+      ]
+    },
+    {
+      "name": "🇭🇷HR 🇷🇸RS: Dandelion Sprout's Serbo-Croatian filters",
+      "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/SerboCroatianList.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "sr",
+        "hr"
+      ]
+    },
+    {
+      "name": "🇭🇺HU: hufilter",
+      "url": "https://filters.hufilter.hu/hufilter-adguard.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "hu"
+      ]
+    },
+    {
+      "name": "🇮🇩ID 🇲🇾MY: ABPindo",
+      "url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/subscriptions/abpindo.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "id",
+        "ms"
+      ]
+    },
+    {
+      "name": "🇮🇳IN 🇱🇰LK 🇳🇵NP: IndianList",
+      "url": "https://easylist-downloads.adblockplus.org/indianlist.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "en-IN",
+        "hi",
+        "si-LK",
+        "ta-LK"
+      ]
+    },
+    {
+      "name": "🇮🇷IR: PersianBlocker",
+      "url": "https://raw.githubusercontent.com/MasterKia/PersianBlocker/main/PersianBlocker.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "fa-IR"
+      ]
+    },
+    {
+      "name": "🇮🇸IS: Adblock listi fyrir íslenskar vefsíður",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/custom/is.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "is"
+      ]
+    },
+    {
+      "name": "🇮🇱IL: EasyList Hebrew",
+      "url": "https://raw.githubusercontent.com/easylist/EasyListHebrew/master/EasyListHebrew.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "he"
+      ]
+    },
+    {
+      "name": "🇮🇹IT: EasyList Italy",
+      "url": "https://easylist-downloads.adblockplus.org/easylistitaly.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "it"
+      ]
+    },
+    {
+      "name": "🇯🇵JP: AdGuard Japanese Filter",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/7.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "ja"
+      ]
+    },
+    {
+      "name": "🇰🇷KR: Fanboy's Korean",
+      "url": "https://www.fanboy.co.nz/fanboy-korean.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "ko-KR"
+      ]
+    },
+    {
+      "name": "🇱🇹LT: EasyList Lithuania",
+      "url": "https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "lt"
+      ]
+    },
+    {
+      "name": "🇱🇻LV: Latvian List",
+      "url": "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "lv"
+      ]
+    },
+    {
+      "name": "🇲🇰MK: Macedonian adBlock Filters",
+      "url": "https://raw.githubusercontent.com/DeepSpaceHarbor/Macedonian-adBlock-Filters/master/Filters",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "mk"
+      ]
+    },
+    {
+      "name": "🇳🇱NL 🇧🇪BE: EasyList Dutch",
+      "url": "http://easylist-downloads.adblockplus.org/easylistdutch.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "nl"
+      ]
+    },
+    {
+      "name": "🇳🇴NO 🇩🇰DK 🇮🇸IS: Dandelion Sprouts nordiske filtre for ryddigere nettsider",
+      "url": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianList.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "no",
+        "nn-NO",
+        "nb-NO",
+        "da",
+        "is"
+      ]
+    },
+    {
+      "name": "🇵🇱PL: Oficjalne Polskie Filtry do AdBlocka, uBlocka Origin i AdGuarda",
+      "url": "https://raw.githubusercontent.com/MajkiIT/polish-ads-filter/master/polish-adblock-filters/adblock.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "pl"
+      ]
+    },
+    {
+      "name": "🇷🇴RO 🇲🇩MD: Romanian Ad (ROad) Block List Light",
+      "url": "https://raw.githubusercontent.com/tcptomato/ROad-Block/master/road-block-filters-light.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "ro"
+      ]
+    },
+    {
+      "name": "🇷🇺RU 🇺🇦UA 🇺🇿UZ 🇰🇿KZ: RU AdList",
+      "url": "https://raw.githubusercontent.com/dimisa-RUAdList/RUAdListCDN/refs/heads/main/lists/ruadlist.ubo.min.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "ru",
+        "uk",
+        "uz-UZ",
+        "kk-KZ"
+      ]
+    },
+    {
+      "name": "🇪🇸ES 🇦🇷AR 🇲🇽MX 🇨🇴CO: EasyList Spanish",
+      "url": "https://easylist-downloads.adblockplus.org/easylistspanish.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "es",
+        "gn-AR"
+      ]
+    },
+    {
+      "name": "🇪🇸ES 🇦🇷AR 🇧🇷BR 🇵🇹PT: AdGuard Spanish/Portuguese",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/9.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "es",
+        "pt"
+      ]
+    },
+    {
+      "name": "🇸🇮SI: Slovenian List",
+      "url": "https://raw.githubusercontent.com/betterwebleon/slovenian-list/master/filters.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "sl"
+      ]
+    },
+    {
+      "name": "🇸🇪SE: Frellwit's Swedish Filter",
+      "url": "https://raw.githubusercontent.com/lassekongo83/Frellwits-filter-lists/master/Frellwits-Swedish-Filter.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "sv"
+      ]
+    },
+    {
+      "name": "🇹🇭TH: EasyList Thailand",
+      "url": "https://raw.githubusercontent.com/easylist-thailand/easylist-thailand/master/subscription/easylist-thailand.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "th"
+      ]
+    },
+    {
+      "name": "🇹🇷TR: AdGuard Turkish Filter",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/13.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "tr"
+      ]
+    },
+    {
+      "name": "🇻🇳VN: ABPVN List",
+      "url": "https://raw.githubusercontent.com/abpvn/abpvn/master/filter/abpvn_ublock.txt",
+      "type": "regional",
+      "enabled": false,
+      "trusted": false,
+      "locales": [
+        "vi"
+      ]
+    }
+  ],
+  "embedded_exclusions": {
+    "common": {
+      "source": "internal/sysproxy/exclusions/common.txt",
+      "domains": [
+        "proton.me",
+        "auth.openai.com",
+        "accounts.google.com",
+        "login.coinbase.com",
+        "appleid.apple.com",
+        "account.apple.com",
+        "accounts.binance.com",
+        "connexion-mabanque.bnpparibas",
+        "gouv.fr",
+        "egov.kz",
+        "gov.kz",
+        "gov.uk",
+        "gov.ua",
+        "usa.gov",
+        "state.gov",
+        "whitehouse.gov",
+        "gov.ph",
+        "gov.au",
+        "e-estonia.com",
+        "eesti.ee",
+        "1password.com",
+        "lastpass.com",
+        "passwords.google.com",
+        "passwords.google",
+        "bitwarden.com",
+        "dashlane.com",
+        "mabanque.bnpparibas",
+        "credit-agricole.fr",
+        "creditmutuel.fr",
+        "sg.fr",
+        "bankofamerica.com",
+        "chase.com",
+        "wellsfargo.com",
+        "citibank.com",
+        "usbank.com",
+        "capitalone.com",
+        "pnc.com",
+        "revolut.com",
+        "monzo.com",
+        "kaspi.kz",
+        "halykbank.kz",
+        "bcc.kz",
+        "bankffin.kz",
+        "jusan.kz",
+        "onlinebank.kz",
+        "freedompay.kz",
+        "wlp-acs.com",
+        "homebank.kz",
+        "paypal.com",
+        "stripe.com",
+        "m.stripe.network",
+        "square.com",
+        "venmo.com",
+        "sis.redsys.es",
+        "payu.com",
+        "pay.amazon.com",
+        "klarna.com",
+        "checkout.com",
+        "payment.airastana.com",
+        "commonpay.ajet.com",
+        "mollie.com",
+        "worldpay.com",
+        "whatsapp.net",
+        "whatsapp.com",
+        "telegram.org",
+        "signal.org",
+        "discord.com",
+        "slack.com",
+        "messenger.com",
+        "cloudflare.com",
+        "aws.amazon.com",
+        "azure.microsoft.com",
+        "cloud.google.com",
+        "hetzner.com",
+        "digitalocean.com",
+        "linode.com",
+        "vultr.com",
+        "heroku.com",
+        "netlify.com",
+        "vercel.com",
+        "fastly.com",
+        "akamai.com",
+        "ps.kz",
+        "github.com",
+        "gitlab.com",
+        "bitbucket.org",
+        "docker.com",
+        "kubernetes.io",
+        "npmjs.com",
+        "pypi.org",
+        "crates.io",
+        "rubygems.org",
+        "signpath.io",
+        "developer.apple.com",
+        "auth0.com",
+        "hanko.io",
+        "clerk.com",
+        "workos.com",
+        "zitadel.com",
+        "stytch.com",
+        "bunny.net",
+        "ios.chat.openai.com",
+        "ab.chatgpt.com",
+        "oaiusercontent.com",
+        "ws.chatgpt.com",
+        "account.booking.com",
+        "updates.ghub.logitechg.com",
+        "steamserver.net"
+      ]
+    },
+    "darwin": {
+      "source": "internal/sysproxy/exclusions/darwin.txt",
+      "domains": [
+        "albert.apple.com",
+        "captive.apple.com",
+        "gs.apple.com",
+        "humb.apple.com",
+        "static.ips.apple.com",
+        "sq-device.apple.com",
+        "tbsc.apple.com",
+        "push.apple.com",
+        "deviceenrollment.apple.com",
+        "deviceservices-external.apple.com",
+        "gdmf.apple.com",
+        "identity.apple.com",
+        "iprofiles.apple.com",
+        "mdmenrollment.apple.com",
+        "vpp.itunes.apple.com",
+        "appattest.apple.com",
+        "axm-servicediscovery.apple.com",
+        "business.apple.com",
+        "school.apple.com",
+        "appleid.cdn-apple.com",
+        "idmsa.apple.com",
+        "itunes.apple.com",
+        "mzstatic.com",
+        "api.ent.apple.com",
+        "api.edu.apple.com",
+        "statici.icloud.com",
+        "vertexsmb.com",
+        "www.apple.com",
+        "ws-ee-maidsvc.icloud.com",
+        "axm-adm-enroll.apple.com",
+        "axm-adm-mdm.apple.com",
+        "axm-adm-scep.apple.com",
+        "axm-app.apple.com",
+        "icons.axm-usercontent-apple.com",
+        "s.mzstatic.com",
+        "play.itunes.apple.com",
+        "ws.school.apple.com",
+        "appldnld.apple.com",
+        "configuration.apple.com",
+        "gg.apple.com",
+        "ig.apple.com",
+        "mesu.apple.com",
+        "oscdn.apple.com",
+        "osrecovery.apple.com",
+        "skl.apple.com",
+        "swcdn.apple.com",
+        "swdist.apple.com",
+        "swdownload.apple.com",
+        "swscan.apple.com",
+        "updates-http.cdn-apple.com",
+        "updates.cdn-apple.com",
+        "xp.apple.com",
+        "gdmf-ados.apple.com",
+        "gsra.apple.com",
+        "wkms-public.apple.com",
+        "fcs-keys-pub-prod.cdn-apple.com",
+        "apps.apple.com",
+        "ppq.apple.com",
+        "api.apple-cloudkit.com",
+        "token.safebrowsing.apple",
+        "audiocontentdownload.apple.com",
+        "devimages-cdn.apple.com",
+        "download.developer.apple.com",
+        "playgrounds-assets-cdn.apple.com",
+        "playgrounds-cdn.apple.com",
+        "sylvan.apple.com",
+        "gateway.icloud.com",
+        "lcdn-registration.apple.com",
+        "suconfig.apple.com",
+        "xp-cdn.apple.com",
+        "lcdn-locator.apple.com",
+        "serverstatus.apple.com",
+        "bpapi.apple.com",
+        "cssubmissions.apple.com",
+        "fba.apple.com",
+        "diagassets.apple.com",
+        "doh.dns.apple.com",
+        "certs.apple.com",
+        "crl.apple.com",
+        "crl3.digicert.com",
+        "crl4.digicert.com",
+        "ocsp.apple.com",
+        "ocsp.digicert.cn",
+        "ocsp.digicert.com",
+        "ocsp2.apple.com",
+        "valid.apple.com",
+        "account.apple.com",
+        "gsa.apple.com",
+        "apple-cloudkit.com",
+        "apple-livephotoskit.com",
+        "apzones.com",
+        "cdn-apple.com",
+        "gc.apple.com",
+        "icloud.com",
+        "icloud.com.cn",
+        "icloud.apple.com",
+        "icloud-content.com",
+        "iwork.apple.com",
+        "mask.icloud.com",
+        "mask-h2.icloud.com",
+        "mask-api.icloud.com",
+        "probe.icloud.com",
+        "pong.icloud.com",
+        "metrics.icloud.com",
+        "apple-native-relay.apple.com",
+        "guzzoni.apple.com",
+        "smoot.apple.com",
+        "apple-relay.cloudflare.com",
+        "apple-relay.fastly-edge.com",
+        "cp4.cloudflare.com",
+        "apple-relay.apple.com",
+        "app-site-association.cdn-apple.com",
+        "app-site-association.networking.apple",
+        "pr-pod1-smp-device.apple.com",
+        "pr-pod2-smp-device.apple.com",
+        "pr-pod3-smp-device.apple.com",
+        "pr-pod4-smp-device.apple.com",
+        "pr-pod5-smp-device.apple.com",
+        "pr-pod6-smp-device.apple.com",
+        "pr-pod7-smp-device.apple.com",
+        "pr-pod8-smp-device.apple.com",
+        "pr-pod9-smp-device.apple.com",
+        "pr-pod10-smp-device.apple.com",
+        "pr-pod11-smp-device.apple.com",
+        "pr-pod12-smp-device.apple.com",
+        "pr-pod13-smp-device.apple.com",
+        "pr-pod14-smp-device.apple.com",
+        "pr-pod15-smp-device.apple.com",
+        "smp-paymentservices.apple.com",
+        "cn-smp-paymentservices.apple.com",
+        "gsas.apple.com",
+        "ess.apple.com",
+        "api.config.opr.gg",
+        "autoupdate.opera.com",
+        "download.opera.com",
+        "operacdn.com",
+        "amp-api.music.apple.com",
+        "amp-api-edge.music.apple.com"
+      ]
+    }
+  },
+  "embedded_rules": []
+}

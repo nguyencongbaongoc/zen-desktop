@@ -1,0 +1,33 @@
+#!name=Zen Cosmetic (Optional)
+#!desc=Optional Safari cosmetic ad-hiding on selected news sites only (targeted MITM, no global wildcard).
+#!system=ios
+
+[Header Rewrite]
+^https?:\/\/(?:www\.)?vnexpress\.net(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?vnexpress\.net(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?dantri\.com\.vn(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?dantri\.com\.vn(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?tuoitre\.vn(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?tuoitre\.vn(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?thanhnien\.vn(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?thanhnien\.vn(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?kenh14\.vn(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?kenh14\.vn(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?forbes\.com(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?forbes\.com(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?theguardian\.com(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?theguardian\.com(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?cnn\.com(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?cnn\.com(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?nytimes\.com(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?nytimes\.com(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?bbc\.com(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?bbc\.com(?:\/|$) header-del Content-Security-Policy-Report-Only
+^https?:\/\/(?:www\.)?bbc\.co\.uk(?:\/|$) header-del Content-Security-Policy
+^https?:\/\/(?:www\.)?bbc\.co\.uk(?:\/|$) header-del Content-Security-Policy-Report-Only
+
+[Script]
+zen-cosmetic = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:vnexpress\.net|dantri\.com\.vn|tuoitre\.vn|thanhnien\.vn|kenh14\.vn|forbes\.com|theguardian\.com|cnn\.com|nytimes\.com|bbc\.com|bbc\.co\.uk)(?:\/|$),requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/nguyencongbaongoc/zen-desktop/master/shadowrocket/cosmetic.js
+
+[MITM]
+hostname = %APPEND% vnexpress.net, www.vnexpress.net, dantri.com.vn, www.dantri.com.vn, tuoitre.vn, www.tuoitre.vn, thanhnien.vn, www.thanhnien.vn, kenh14.vn, www.kenh14.vn, forbes.com, www.forbes.com, theguardian.com, www.theguardian.com, cnn.com, www.cnn.com, nytimes.com, www.nytimes.com, bbc.com, www.bbc.com, bbc.co.uk, www.bbc.co.uk

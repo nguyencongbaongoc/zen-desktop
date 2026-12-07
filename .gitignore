@@ -13,3 +13,4 @@ frontend/package.json.md5
 .idea
 **/*.pprof
 **/*.out
+shadowrocket/.cache/
